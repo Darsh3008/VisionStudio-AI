@@ -1,0 +1,4 @@
+# Optional model ecosystem; install only as needed into a separate worker image.
+ultralytics>=8.3,<9
+faster-whisper>=1.1,<2
+mediapipe==0.10.21

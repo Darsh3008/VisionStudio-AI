@@ -1,0 +1,24 @@
+name: Build and test
+on: [push,pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - run: pip install -r ai-service/requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - run: npm ci && npm test
+        working-directory: backend
+      - run: npm ci && npm run build
+        working-directory: frontend
+      - run: docker compose config --quiet
+        env:
+          JWT_SECRET: test-only-012345678901234567890123456789
+          WORKER_SECRET: test-only-012345678901234567890123456789

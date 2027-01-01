@@ -1,0 +1,72 @@
+services:
+  init:
+    image: alpine:3.21
+    user: root
+    command: ["sh","-c","chown -R 1000:1000 /data"]
+    volumes: [media:/data]
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes: [mongo:/data/db]
+    healthcheck:
+      test: ["CMD","mongosh","--quiet","--eval","db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      init: {condition: service_completed_successfully}
+      mongo: {condition: service_healthy}
+    environment:
+      MONGO_URI: mongodb://mongo:27017/visionstudio
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      WORKER_SECRET: ${WORKER_SECRET:?Set WORKER_SECRET in .env}
+      APP_ORIGIN: ${APP_ORIGIN:-http://localhost:8080}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      DATA_DIR: /data
+      WORKER_URL: http://worker:8000/capabilities
+    volumes: [media:/data]
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+  worker:
+    build:
+      context: .
+      dockerfile: ai-service/Dockerfile
+      args:
+        OPTIONAL_AI: ${OPTIONAL_AI:-false}
+    restart: unless-stopped
+    depends_on:
+      init: {condition: service_completed_successfully}
+      api: {condition: service_started}
+    environment:
+      API_URL: http://api:3000
+      WORKER_SECRET: ${WORKER_SECRET}
+      DATA_DIR: /data
+      JOB_TIMEOUT: ${JOB_TIMEOUT:-1800}
+      YOLO_WEIGHTS: /models/yolo11n.pt
+      WHISPER_MODEL: /models/whisper
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+      GENERATION_URL: ${GENERATION_URL:-}
+      GENERATION_TOKEN: ${GENERATION_TOKEN:-}
+    volumes:
+      - media:/data
+      - ./models:/models:ro
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    mem_limit: 4g
+    cpus: 4
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    restart: unless-stopped
+    depends_on: [api,worker]
+    ports: ["8080:80"]
+volumes:
+  mongo:
+  media:

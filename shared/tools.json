@@ -1,0 +1,1440 @@
+[
+  {
+    "id": "trim",
+    "name": "Trim video",
+    "group": "Editor",
+    "engine": "FFmpeg",
+    "fields": [
+      {
+        "id": "start",
+        "label": "Start (sec)",
+        "type": "number",
+        "default": 0,
+        "min": 0,
+        "max": 7200,
+        "step": 0.1
+      },
+      {
+        "id": "duration",
+        "label": "Duration (sec)",
+        "type": "number",
+        "default": 5,
+        "min": 0.1,
+        "max": 7200,
+        "step": 0.1
+      }
+    ],
+    "status": "ready",
+    "note": "",
+    "input": true
+  },
+  {
+    "id": "split",
+    "name": "Split / extract segment",
+    "group": "Editor",
+    "engine": "FFmpeg",
+    "fields": [
+      {
+        "id": "start",
+        "label": "Start (sec)",
+        "type": "number",
+        "default": 0,
+        "min": 0,
+        "max": 7200,
+        "step": 0.1
+      },
+      {
+        "id": "duration",
+        "label": "Duration (sec)",
+        "type": "number",
+        "default": 5,
+        "min": 0.1,
+        "max": 7200,
+        "step": 0.1
+      }
+    ],
+    "status": "ready",
+    "note": "",
+    "input": true
+  },
+  {
+    "id": "merge",
+    "name": "Merge videos",
+    "group": "Editor",
+    "engine": "FFmpeg",
+    "fields": [
+      {
+        "id": "second",
+        "label": "Second video",
+        "type": "video",
+        "default": ""
+      }
+    ],
+    "status": "ready",
+    "note": "",
+    "input": true
+  },
+  {
+    "id": "crop",
+    "name": "Crop video",
+    "group": "Editor",
+    "engine": "FFmpeg",
+    "fields": [
+      {
+        "id": "width",
+        "label": "Width",
+        "type": "number",
+        "default": 640,
+        "min": 16,
+        "max": 7680,
+        "step": 2
+      },
+      {
+        "id": "height",
+        "label": "Height",
+        "type": "number",
+        "default": 360,
+        "min": 16,
+        "max": 4320,
+        "step": 2
+      },
+      {
+        "id": "x",
+        "label": "Left",
+        "type": "number",
+        "default": 0,
+        "min": 0,
+        "max": 7680,
+        "step": 1
+      },
+      {
+        "id": "y",
+        "label": "Top",
+        "type": "number",
+        "default": 0,
+        "min": 0,
+        "max": 4320,
+        "step": 1
+      }
+    ],
+    "status": "ready",
+    "note": "",
+    "input": true
+  },
+  {
+    "id": "resize",
+    "name": "Resize / aspect ratio",
+    "group": "Editor",
+    "engine": "FFmpeg",
+    "fields": [
+      {
+        "id": "width",
+        "label": "Width",
+        "type": "number",
+        "default": 1280,
+        "min": 16,
+        "max": 7680,
+        "step": 2
+      },
+      {
+        "id": "height",
+        "label": "Height",
+        "type": "number",
+        "default": 720,
+        "min": 16,
+        "max": 4320,
+        "step": 2
+      }
+    ],
+    "status": "ready",
+    "note": "",
+    "input": true
+  },
+  {
+    "id": "rotate",
+    "name": "Rotate",
+    "group": "Editor",
+    "engine": "FFmpeg",
+    "fields": [
+      {
+        "id": "angle",
+        "label": "Angle",
+        "type": "select",
+        "default": "90",
+        "options": [
+          "90",
+          "180",
+          "270"
+        ]
+      }
+    ],
+    "status": "ready",
+    "note": "",
+    "input": true
+  },
+  {
+    "id": "flip",
+    "name": "Flip",
+    "group": "Editor",
+    "engine": "FFmpeg",
+    "fields": [
+      {
+        "id": "axis",
+        "label": "Direction",
+        "type": "select",
+        "default": "horizontal",
+        "options": [
+          "horizontal",
+          "vertical"
+        ]
+      }
+    ],
+    "status": "ready",
+    "note": "",
+    "input": true
+  },
+  {
+    "id": "compress",
+    "name": "Compress",
+    "group": "Editor",
+    "engine": "FFmpeg",
+    "fields": [
+      {
+        "id": "crf",
+        "label": "Quality loss (CRF)",
+        "type": "number",
+        "default": 28,
+        "min": 18,
+        "max": 40,
+        "step": 1
+      }
+    ],
+    "status": "ready",
+    "note": "",
+    "input": true
+  },
+  {
+    "id": "convert",
+    "name": "Convert format",
+    "group": "Editor",
+    "engine": "FFmpeg",
+    "fields": [
+      {
+        "id": "format",
+        "label": "Format",
+        "type": "select",
+        "default": "mp4",
+        "options": [
+          "mp4",
+          "webm",
+          "mkv",
+          "mov"
+        ]
+      }
+    ],
+    "status": "ready",
+    "note": "",
+    "input": true
+  },
+  {
+    "id": "speed",
+    "name": "Speed control",
+    "group": "Editor",
+    "engine": "FFmpeg",
+    "fields": [
+      {
+        "id": "speed",
+        "label": "Speed multiplier",
+        "type": "number",
+        "default": 1.5,
+        "min": 0.25,
+        "max": 4,
+        "step": 0.25
+      }
+    ],
+    "status": "ready",
+    "note": "",
+    "input": true
+  },
+  {
+    "id": "reverse",
+    "name": "Reverse",
+    "group": "Editor",
+    "engine": "FFmpeg",
+    "fields": [],
+    "status": "ready",
+    "note": "Limited to 60 seconds to control memory.",
+    "input": true
+  },
+  {
+    "id": "freeze",
+    "name": "Freeze last frame",
+    "group": "Editor",
+    "engine": "FFmpeg",
+    "fields": [
+      {
+        "id": "seconds",
+        "label": "Freeze seconds",
+        "type": "number",
+        "default": 2,
+        "min": 1,
+        "max": 30,
+        "step": 1
+      }
+    ],
+    "status": "ready",
+    "note": "",
+    "input": true
+  },
+  {
+    "id": "loop",
+    "name": "Loop video",
+    "group": "Editor",
+    "engine": "FFmpeg",
+    "fields": [
+      {
+        "id": "loops",
+        "label": "Total repeats",
+        "type": "number",
+        "default": 2,
+        "min": 2,
+        "max": 5,
+        "step": 1
+      }
+    ],
+    "status": "ready",
+    "note": "",
+    "input": true
+  },
+  {
+    "id": "frame",
+    "name": "Extract frame",
+    "group": "Editor",
+    "engine": "FFmpeg",
+    "fields": [
+      {
+        "id": "time",
+        "label": "Timestamp (sec)",
+        "type": "number",
+        "default": 0,
+        "min": 0,
+        "max": 7200,
+        "step": 0.1
+      }
+    ],
+    "status": "ready",
+    "note": "",
+    "input": true
+  },
+  {
+    "id": "fade",
+    "name": "Fade transition",
+    "group": "Editor",
+    "engine": "FFmpeg",
+    "fields": [
+      {
+        "id": "seconds",
+        "label": "Fade in duration",
+        "type": "number",
+        "default": 1,
+        "min": 0.1,
+        "max": 10,
+        "step": 0.1
+      }
+    ],
+    "status": "ready",
+    "note": "",
+    "input": true
+  },
+  {
+    "id": "color",
+    "name": "Color correction / grading",
+    "group": "Editor",
+    "engine": "FFmpeg",
+    "fields": [
+      {
+        "id": "brightness",
+        "label": "Brightness",
+        "type": "number",
+        "default": 0,
+        "min": -0.5,
+        "max": 0.5,
+        "step": 0.05
+      },
+      {
+        "id": "contrast",
+        "label": "Contrast",
+        "type": "number",
+        "default": 1,
+        "min": 0.5,
+        "max": 2,
+        "step": 0.1
+      },
+      {
+        "id": "saturation",
+        "label": "Saturation",
+        "type": "number",
+        "default": 1,
+        "min": 0,
+        "max": 3,
+        "step": 0.1
+      }
+    ],
+    "status": "ready",
+    "note": "",
+    "input": true
+  },
+  {
+    "id": "text",
+    "name": "Text overlay / watermark",
+    "group": "Editor",
+    "engine": "FFmpeg",
+    "fields": [
+      {
+        "id": "text",
+        "label": "Overlay text",
+        "type": "text",
+        "default": "VisionStudio"
+      }
+    ],
+    "status": "ready",
+    "note": "",
+    "input": true
+  },
+  {
+    "id": "mask",
+    "name": "Privacy blur region",
+    "group": "Editor",
+    "engine": "FFmpeg",
+    "fields": [
+      {
+        "id": "x",
+        "label": "Left",
+        "type": "number",
+        "default": 0,
+        "min": 0,
+        "max": 7680,
+        "step": 1
+      },
+      {
+        "id": "y",
+        "label": "Top",
+        "type": "number",
+        "default": 0,
+        "min": 0,
+        "max": 4320,
+        "step": 1
+      },
+      {
+        "id": "width",
+        "label": "Width",
+        "type": "number",
+        "default": 200,
+        "min": 16,
+        "max": 7680,
+        "step": 2
+      },
+      {
+        "id": "height",
+        "label": "Height",
+        "type": "number",
+        "default": 100,
+        "min": 16,
+        "max": 4320,
+        "step": 2
+      }
+    ],
+    "status": "ready",
+    "note": "",
+    "input": true
+  },
+  {
+    "id": "pip",
+    "name": "Picture-in-picture / composite",
+    "group": "Editor",
+    "engine": "FFmpeg",
+    "fields": [
+      {
+        "id": "second",
+        "label": "Second video",
+        "type": "video",
+        "default": ""
+      }
+    ],
+    "status": "ready",
+    "note": "",
+    "input": true
+  },
+  {
+    "id": "upscale",
+    "name": "Resolution upscale",
+    "group": "Enhance",
+    "engine": "FFmpeg",
+    "fields": [
+      {
+        "id": "height",
+        "label": "Output height",
+        "type": "select",
+        "default": "1080",
+        "options": [
+          "720",
+          "1080",
+          "1440",
+          "2160",
+          "4320"
+        ]
+      }
+    ],
+    "status": "ready",
+    "note": "Lanczos scaling, not AI-generated detail.",
+    "input": true
+  },
+  {
+    "id": "sharp",
+    "name": "Sharpen / mild deblur",
+    "group": "Enhance",
+    "engine": "FFmpeg",
+    "fields": [
+      {
+        "id": "amount",
+        "label": "Strength",
+        "type": "number",
+        "default": 1,
+        "min": 0,
+        "max": 2,
+        "step": 0.1
+      }
+    ],
+    "status": "ready",
+    "note": "",
+    "input": true
+  },
+  {
+    "id": "denoise",
+    "name": "Denoise / artifact reduction",
+    "group": "Enhance",
+    "engine": "FFmpeg",
+    "fields": [
+      {
+        "id": "strength",
+        "label": "Strength",
+        "type": "number",
+        "default": 4,
+        "min": 1,
+        "max": 12,
+        "step": 1
+      }
+    ],
+    "status": "ready",
+    "note": "",
+    "input": true
+  },
+  {
+    "id": "lowlight",
+    "name": "Low-light enhancement",
+    "group": "Enhance",
+    "engine": "FFmpeg",
+    "fields": [
+      {
+        "id": "gamma",
+        "label": "Gamma",
+        "type": "number",
+        "default": 1.5,
+        "min": 1,
+        "max": 3,
+        "step": 0.1
+      }
+    ],
+    "status": "ready",
+    "note": "",
+    "input": true
+  },
+  {
+    "id": "fps",
+    "name": "Interpolate frames",
+    "group": "Enhance",
+    "engine": "FFmpeg",
+    "fields": [
+      {
+        "id": "fps",
+        "label": "Target FPS",
+        "type": "select",
+        "default": "60",
+        "options": [
+          "30",
+          "60",
+          "120"
+        ]
+      }
+    ],
+    "status": "ready",
+    "note": "Motion-compensated interpolation, not RIFE.",
+    "input": true
+  },
+  {
+    "id": "stabilize",
+    "name": "Stabilize video",
+    "group": "Enhance",
+    "engine": "FFmpeg",
+    "fields": [],
+    "status": "ready",
+    "note": "",
+    "input": true
+  },
+  {
+    "id": "deflicker",
+    "name": "Reduce flicker",
+    "group": "Enhance",
+    "engine": "FFmpeg",
+    "fields": [],
+    "status": "ready",
+    "note": "",
+    "input": true
+  },
+  {
+    "id": "ai-upscale",
+    "name": "AI super-resolution",
+    "group": "Enhance",
+    "engine": "Real-ESRGAN",
+    "fields": [
+      {
+        "id": "scale",
+        "label": "Scale",
+        "type": "select",
+        "default": "2",
+        "options": [
+          "2",
+          "4"
+        ]
+      }
+    ],
+    "status": "optional",
+    "note": "Requires configured Real-ESRGAN executable and model files.",
+    "input": true
+  },
+  {
+    "id": "motion",
+    "name": "Motion detection",
+    "group": "Detect",
+    "engine": "OpenCV",
+    "fields": [
+      {
+        "id": "threshold",
+        "label": "Sensitivity threshold",
+        "type": "number",
+        "default": 20,
+        "min": 1,
+        "max": 100,
+        "step": 1
+      }
+    ],
+    "status": "optional",
+    "note": "Requires opencv-python-headless.",
+    "input": true
+  },
+  {
+    "id": "face",
+    "name": "Face detection",
+    "group": "Detect",
+    "engine": "OpenCV",
+    "fields": [],
+    "status": "optional",
+    "note": "Haar cascade; no identity recognition.",
+    "input": true
+  },
+  {
+    "id": "objects",
+    "name": "Object / person / vehicle / animal detection",
+    "group": "Detect",
+    "engine": "YOLO",
+    "fields": [
+      {
+        "id": "confidence",
+        "label": "Confidence",
+        "type": "number",
+        "default": 0.4,
+        "min": 0.1,
+        "max": 0.95,
+        "step": 0.05
+      }
+    ],
+    "status": "optional",
+    "note": "Requires Ultralytics and local YOLO weights.",
+    "input": true
+  },
+  {
+    "id": "lip",
+    "name": "LipTrace \u00b7 speaking activity",
+    "group": "Detect",
+    "engine": "MediaPipe",
+    "fields": [
+      {
+        "id": "threshold",
+        "label": "Movement threshold",
+        "type": "number",
+        "default": 0.025,
+        "min": 0.005,
+        "max": 0.2,
+        "step": 0.005
+      }
+    ],
+    "status": "optional",
+    "note": "Face landmarks; movement is not confirmed speech.",
+    "input": true
+  },
+  {
+    "id": "pose",
+    "name": "Human pose estimation",
+    "group": "Detect",
+    "engine": "MediaPipe",
+    "fields": [],
+    "status": "optional",
+    "note": "",
+    "input": true
+  },
+  {
+    "id": "hands",
+    "name": "Hand landmarks",
+    "group": "Detect",
+    "engine": "MediaPipe",
+    "fields": [],
+    "status": "optional",
+    "note": "",
+    "input": true
+  },
+  {
+    "id": "ocr",
+    "name": "Text detection / OCR",
+    "group": "Detect",
+    "engine": "Tesseract",
+    "fields": [],
+    "status": "optional",
+    "note": "",
+    "input": true
+  },
+  {
+    "id": "scene",
+    "name": "Scene change detection",
+    "group": "Detect",
+    "engine": "FFmpeg",
+    "fields": [
+      {
+        "id": "threshold",
+        "label": "Scene threshold",
+        "type": "number",
+        "default": 0.35,
+        "min": 0.1,
+        "max": 0.9,
+        "step": 0.05
+      }
+    ],
+    "status": "ready",
+    "note": "",
+    "input": true
+  },
+  {
+    "id": "track",
+    "name": "Multi-object tracking / counting",
+    "group": "Track",
+    "engine": "YOLO + ByteTrack",
+    "fields": [
+      {
+        "id": "confidence",
+        "label": "Confidence",
+        "type": "number",
+        "default": 0.4,
+        "min": 0.1,
+        "max": 0.95,
+        "step": 0.05
+      }
+    ],
+    "status": "optional",
+    "note": "",
+    "input": true
+  },
+  {
+    "id": "flow",
+    "name": "Optical flow visualization",
+    "group": "Track",
+    "engine": "OpenCV",
+    "fields": [],
+    "status": "optional",
+    "note": "",
+    "input": true
+  },
+  {
+    "id": "extract-audio",
+    "name": "Extract audio",
+    "group": "Audio",
+    "engine": "FFmpeg",
+    "fields": [],
+    "status": "ready",
+    "note": "",
+    "input": true
+  },
+  {
+    "id": "audio-trim",
+    "name": "Trim audio",
+    "group": "Audio",
+    "engine": "FFmpeg",
+    "fields": [
+      {
+        "id": "start",
+        "label": "Start",
+        "type": "number",
+        "default": 0,
+        "min": 0,
+        "max": 7200,
+        "step": 0.1
+      },
+      {
+        "id": "duration",
+        "label": "Duration",
+        "type": "number",
+        "default": 5,
+        "min": 0.1,
+        "max": 7200,
+        "step": 0.1
+      }
+    ],
+    "status": "ready",
+    "note": "",
+    "input": true
+  },
+  {
+    "id": "audio-denoise",
+    "name": "Audio noise reduction",
+    "group": "Audio",
+    "engine": "FFmpeg",
+    "fields": [],
+    "status": "ready",
+    "note": "",
+    "input": true
+  },
+  {
+    "id": "normalize",
+    "name": "Normalize audio volume",
+    "group": "Audio",
+    "engine": "FFmpeg",
+    "fields": [],
+    "status": "ready",
+    "note": "",
+    "input": true
+  },
+  {
+    "id": "silence",
+    "name": "Detect silence",
+    "group": "Audio",
+    "engine": "FFmpeg",
+    "fields": [],
+    "status": "ready",
+    "note": "",
+    "input": true
+  },
+  {
+    "id": "subtitles",
+    "name": "Speech-to-text / subtitles",
+    "group": "Audio",
+    "engine": "faster-whisper",
+    "fields": [],
+    "status": "optional",
+    "note": "Requires local Whisper model and audio.",
+    "input": true
+  },
+  {
+    "id": "metadata",
+    "name": "Video metadata / quality report",
+    "group": "Analyze",
+    "engine": "FFprobe",
+    "fields": [],
+    "status": "ready",
+    "note": "",
+    "input": true
+  },
+  {
+    "id": "understand",
+    "name": "Video Q&A / summary",
+    "group": "Analyze",
+    "engine": "Gemini",
+    "fields": [
+      {
+        "id": "prompt",
+        "label": "Question",
+        "type": "text",
+        "default": "Summarize the video and identify key events."
+      },
+      {
+        "id": "consent",
+        "label": "Allow sampled frames to be sent to Gemini",
+        "type": "checkbox",
+        "default": false
+      }
+    ],
+    "status": "optional",
+    "note": "Requires GEMINI_API_KEY and explicit consent.",
+    "input": true
+  },
+  {
+    "id": "generate",
+    "name": "Text-to-video",
+    "group": "Generate",
+    "engine": "Configured provider",
+    "fields": [
+      {
+        "id": "prompt",
+        "label": "Video prompt",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "id": "consent",
+        "label": "Send prompt to configured provider",
+        "type": "checkbox",
+        "default": false
+      }
+    ],
+    "status": "optional",
+    "note": "Requires a compatible generation endpoint.",
+    "input": false
+  },
+  {
+    "id": "planned-46",
+    "name": "Multi-track timeline",
+    "group": "Editor",
+    "engine": "Planned",
+    "fields": [],
+    "status": "planned",
+    "note": "Not implemented in this release.",
+    "input": true
+  },
+  {
+    "id": "planned-47",
+    "name": "Undo / redo clip editing",
+    "group": "Editor",
+    "engine": "Planned",
+    "fields": [],
+    "status": "planned",
+    "note": "Not implemented in this release.",
+    "input": true
+  },
+  {
+    "id": "planned-48",
+    "name": "Batch processing",
+    "group": "Editor",
+    "engine": "Planned",
+    "fields": [],
+    "status": "planned",
+    "note": "Not implemented in this release.",
+    "input": true
+  },
+  {
+    "id": "planned-49",
+    "name": "AI deblurring (Restormer)",
+    "group": "Enhance",
+    "engine": "Planned",
+    "fields": [],
+    "status": "planned",
+    "note": "Not implemented in this release.",
+    "input": true
+  },
+  {
+    "id": "planned-50",
+    "name": "AI denoising (FastDVDnet)",
+    "group": "Enhance",
+    "engine": "Planned",
+    "fields": [],
+    "status": "planned",
+    "note": "Not implemented in this release.",
+    "input": true
+  },
+  {
+    "id": "planned-51",
+    "name": "AI colorization (DeOldify)",
+    "group": "Enhance",
+    "engine": "Planned",
+    "fields": [],
+    "status": "planned",
+    "note": "Not implemented in this release.",
+    "input": true
+  },
+  {
+    "id": "planned-52",
+    "name": "RIFE frame interpolation",
+    "group": "Enhance",
+    "engine": "Planned",
+    "fields": [],
+    "status": "planned",
+    "note": "Not implemented in this release.",
+    "input": true
+  },
+  {
+    "id": "planned-53",
+    "name": "HDR restoration",
+    "group": "Enhance",
+    "engine": "Planned",
+    "fields": [],
+    "status": "planned",
+    "note": "Not implemented in this release.",
+    "input": true
+  },
+  {
+    "id": "planned-54",
+    "name": "Face restoration",
+    "group": "Enhance",
+    "engine": "Planned",
+    "fields": [],
+    "status": "planned",
+    "note": "Not implemented in this release.",
+    "input": true
+  },
+  {
+    "id": "planned-55",
+    "name": "Scratch removal",
+    "group": "Enhance",
+    "engine": "Planned",
+    "fields": [],
+    "status": "planned",
+    "note": "Not implemented in this release.",
+    "input": true
+  },
+  {
+    "id": "planned-56",
+    "name": "Consent-based face recognition",
+    "group": "Detect",
+    "engine": "Planned",
+    "fields": [],
+    "status": "planned",
+    "note": "Not implemented in this release.",
+    "input": true
+  },
+  {
+    "id": "planned-57",
+    "name": "Visual speech recognition",
+    "group": "Detect",
+    "engine": "Planned",
+    "fields": [],
+    "status": "planned",
+    "note": "Not implemented in this release.",
+    "input": true
+  },
+  {
+    "id": "planned-58",
+    "name": "Eye blink detection",
+    "group": "Detect",
+    "engine": "Planned",
+    "fields": [],
+    "status": "planned",
+    "note": "Not implemented in this release.",
+    "input": true
+  },
+  {
+    "id": "planned-59",
+    "name": "Gaze estimation",
+    "group": "Detect",
+    "engine": "Planned",
+    "fields": [],
+    "status": "planned",
+    "note": "Not implemented in this release.",
+    "input": true
+  },
+  {
+    "id": "planned-60",
+    "name": "Facial expression classification",
+    "group": "Detect",
+    "engine": "Planned",
+    "fields": [],
+    "status": "planned",
+    "note": "Not implemented in this release.",
+    "input": true
+  },
+  {
+    "id": "planned-61",
+    "name": "Gesture recognition",
+    "group": "Detect",
+    "engine": "Planned",
+    "fields": [],
+    "status": "planned",
+    "note": "Not implemented in this release.",
+    "input": true
+  },
+  {
+    "id": "planned-62",
+    "name": "Body / object segmentation (SAM 2)",
+    "group": "Detect",
+    "engine": "Planned",
+    "fields": [],
+    "status": "planned",
+    "note": "Not implemented in this release.",
+    "input": true
+  },
+  {
+    "id": "planned-63",
+    "name": "Number plate OCR",
+    "group": "Detect",
+    "engine": "Planned",
+    "fields": [],
+    "status": "planned",
+    "note": "Not implemented in this release.",
+    "input": true
+  },
+  {
+    "id": "planned-64",
+    "name": "Action recognition",
+    "group": "Detect",
+    "engine": "Planned",
+    "fields": [],
+    "status": "planned",
+    "note": "Not implemented in this release.",
+    "input": true
+  },
+  {
+    "id": "planned-65",
+    "name": "Fall detection",
+    "group": "Detect",
+    "engine": "Planned",
+    "fields": [],
+    "status": "planned",
+    "note": "Not implemented in this release.",
+    "input": true
+  },
+  {
+    "id": "planned-66",
+    "name": "Deepfake detection",
+    "group": "Detect",
+    "engine": "Planned",
+    "fields": [],
+    "status": "planned",
+    "note": "Not implemented in this release.",
+    "input": true
+  },
+  {
+    "id": "planned-67",
+    "name": "Anomaly detection",
+    "group": "Detect",
+    "engine": "Planned",
+    "fields": [],
+    "status": "planned",
+    "note": "Not implemented in this release.",
+    "input": true
+  },
+  {
+    "id": "planned-68",
+    "name": "Depth estimation",
+    "group": "Detect",
+    "engine": "Planned",
+    "fields": [],
+    "status": "planned",
+    "note": "Not implemented in this release.",
+    "input": true
+  },
+  {
+    "id": "planned-69",
+    "name": "Single-object tracking",
+    "group": "Track",
+    "engine": "Planned",
+    "fields": [],
+    "status": "planned",
+    "note": "Not implemented in this release.",
+    "input": true
+  },
+  {
+    "id": "planned-70",
+    "name": "Face / body / hand tracking",
+    "group": "Track",
+    "engine": "Planned",
+    "fields": [],
+    "status": "planned",
+    "note": "Not implemented in this release.",
+    "input": true
+  },
+  {
+    "id": "planned-71",
+    "name": "Tracking trajectories",
+    "group": "Track",
+    "engine": "Planned",
+    "fields": [],
+    "status": "planned",
+    "note": "Not implemented in this release.",
+    "input": true
+  },
+  {
+    "id": "planned-72",
+    "name": "Automatic object-following crop",
+    "group": "Track",
+    "engine": "Planned",
+    "fields": [],
+    "status": "planned",
+    "note": "Not implemented in this release.",
+    "input": true
+  },
+  {
+    "id": "planned-73",
+    "name": "Image-to-video",
+    "group": "Generate",
+    "engine": "Planned",
+    "fields": [],
+    "status": "planned",
+    "note": "Not implemented in this release.",
+    "input": true
+  },
+  {
+    "id": "planned-74",
+    "name": "Video-to-video",
+    "group": "Generate",
+    "engine": "Planned",
+    "fields": [],
+    "status": "planned",
+    "note": "Not implemented in this release.",
+    "input": true
+  },
+  {
+    "id": "planned-75",
+    "name": "AI background removal / replacement",
+    "group": "Generate",
+    "engine": "Planned",
+    "fields": [],
+    "status": "planned",
+    "note": "Not implemented in this release.",
+    "input": true
+  },
+  {
+    "id": "planned-76",
+    "name": "Object removal / inpainting",
+    "group": "Generate",
+    "engine": "Planned",
+    "fields": [],
+    "status": "planned",
+    "note": "Not implemented in this release.",
+    "input": true
+  },
+  {
+    "id": "planned-77",
+    "name": "Outpainting",
+    "group": "Generate",
+    "engine": "Planned",
+    "fields": [],
+    "status": "planned",
+    "note": "Not implemented in this release.",
+    "input": true
+  },
+  {
+    "id": "planned-78",
+    "name": "Style transfer",
+    "group": "Generate",
+    "engine": "Planned",
+    "fields": [],
+    "status": "planned",
+    "note": "Not implemented in this release.",
+    "input": true
+  },
+  {
+    "id": "planned-79",
+    "name": "Lip sync",
+    "group": "Generate",
+    "engine": "Planned",
+    "fields": [],
+    "status": "planned",
+    "note": "Not implemented in this release.",
+    "input": true
+  },
+  {
+    "id": "planned-80",
+    "name": "Talking avatars",
+    "group": "Generate",
+    "engine": "Planned",
+    "fields": [],
+    "status": "planned",
+    "note": "Not implemented in this release.",
+    "input": true
+  },
+  {
+    "id": "planned-81",
+    "name": "Motion transfer",
+    "group": "Generate",
+    "engine": "Planned",
+    "fields": [],
+    "status": "planned",
+    "note": "Not implemented in this release.",
+    "input": true
+  },
+  {
+    "id": "planned-82",
+    "name": "AI animation",
+    "group": "Generate",
+    "engine": "Planned",
+    "fields": [],
+    "status": "planned",
+    "note": "Not implemented in this release.",
+    "input": true
+  },
+  {
+    "id": "planned-83",
+    "name": "3D reconstruction",
+    "group": "Generate",
+    "engine": "Planned",
+    "fields": [],
+    "status": "planned",
+    "note": "Not implemented in this release.",
+    "input": true
+  },
+  {
+    "id": "planned-84",
+    "name": "Automatic reframing",
+    "group": "Generate",
+    "engine": "Planned",
+    "fields": [],
+    "status": "planned",
+    "note": "Not implemented in this release.",
+    "input": true
+  },
+  {
+    "id": "planned-85",
+    "name": "Audio replacement / merging",
+    "group": "Audio",
+    "engine": "Planned",
+    "fields": [],
+    "status": "planned",
+    "note": "Not implemented in this release.",
+    "input": true
+  },
+  {
+    "id": "planned-86",
+    "name": "Vocal / music separation",
+    "group": "Audio",
+    "engine": "Planned",
+    "fields": [],
+    "status": "planned",
+    "note": "Not implemented in this release.",
+    "input": true
+  },
+  {
+    "id": "planned-87",
+    "name": "Subtitle translation",
+    "group": "Audio",
+    "engine": "Planned",
+    "fields": [],
+    "status": "planned",
+    "note": "Not implemented in this release.",
+    "input": true
+  },
+  {
+    "id": "planned-88",
+    "name": "Speaker diarization",
+    "group": "Audio",
+    "engine": "Planned",
+    "fields": [],
+    "status": "planned",
+    "note": "Not implemented in this release.",
+    "input": true
+  },
+  {
+    "id": "planned-89",
+    "name": "Silence removal",
+    "group": "Audio",
+    "engine": "Planned",
+    "fields": [],
+    "status": "planned",
+    "note": "Not implemented in this release.",
+    "input": true
+  },
+  {
+    "id": "planned-90",
+    "name": "Text-to-speech",
+    "group": "Audio",
+    "engine": "Planned",
+    "fields": [],
+    "status": "planned",
+    "note": "Not implemented in this release.",
+    "input": true
+  },
+  {
+    "id": "planned-91",
+    "name": "Audio-video sync",
+    "group": "Audio",
+    "engine": "Planned",
+    "fields": [],
+    "status": "planned",
+    "note": "Not implemented in this release.",
+    "input": true
+  },
+  {
+    "id": "planned-92",
+    "name": "Semantic video search",
+    "group": "Analyze",
+    "engine": "Planned",
+    "fields": [],
+    "status": "planned",
+    "note": "Not implemented in this release.",
+    "input": true
+  },
+  {
+    "id": "planned-93",
+    "name": "Highlight extraction",
+    "group": "Analyze",
+    "engine": "Planned",
+    "fields": [],
+    "status": "planned",
+    "note": "Not implemented in this release.",
+    "input": true
+  },
+  {
+    "id": "planned-94",
+    "name": "Chapter generation",
+    "group": "Analyze",
+    "engine": "Planned",
+    "fields": [],
+    "status": "planned",
+    "note": "Not implemented in this release.",
+    "input": true
+  },
+  {
+    "id": "planned-95",
+    "name": "Content moderation",
+    "group": "Analyze",
+    "engine": "Planned",
+    "fields": [],
+    "status": "planned",
+    "note": "Not implemented in this release.",
+    "input": true
+  },
+  {
+    "id": "planned-96",
+    "name": "Sports analysis",
+    "group": "Analyze",
+    "engine": "Planned",
+    "fields": [],
+    "status": "planned",
+    "note": "Not implemented in this release.",
+    "input": true
+  },
+  {
+    "id": "planned-97",
+    "name": "Exercise posture feedback",
+    "group": "Analyze",
+    "engine": "Planned",
+    "fields": [],
+    "status": "planned",
+    "note": "Not implemented in this release.",
+    "input": true
+  },
+  {
+    "id": "planned-98",
+    "name": "Event detection",
+    "group": "Analyze",
+    "engine": "Planned",
+    "fields": [],
+    "status": "planned",
+    "note": "Not implemented in this release.",
+    "input": true
+  },
+  {
+    "id": "planned-99",
+    "name": "Automatic tagging",
+    "group": "Analyze",
+    "engine": "Planned",
+    "fields": [],
+    "status": "planned",
+    "note": "Not implemented in this release.",
+    "input": true
+  }
+]
